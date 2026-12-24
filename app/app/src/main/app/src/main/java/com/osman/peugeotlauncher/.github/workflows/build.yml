@@ -1,0 +1,37 @@
+
+name: Peugeot Launcher APK
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Kodları indir
+        uses: actions/checkout@v4
+
+      - name: Java 17 kur
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Gradle kur
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: APK oluştur
+        run: gradle assembleDebug
+
+      - name: APK kaydet
+        uses: actions/upload-artifact@v4
+        with:
+          name: PeugeotLauncher-APK
+          path: app/build/outputs/apk/debug/*.apk
